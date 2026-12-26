@@ -1,649 +1,897 @@
-
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Frederic S | AI Developer</title>
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frederic S — AI &amp; Data Science Portfolio</title>
+  <meta name="description" content="Interactive portfolio of Frederic S — 3rd-Year B.Tech Artificial Intelligence & Data Science student at IFET College of Engineering, specializing in AI chatbots, IoT systems, and software development." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307090D'/%3E%3Cpath d='M16 18h20v6H23v7h11v6H23v11h-7V18zm22 24l4.5-3.8c1.5 2 3.4 3.2 5.9 3.2 2.2 0 3.6-1 3.6-2.5 0-1.4-.9-2.2-4.3-3.1-4.8-1.3-8.1-3.1-8.1-7.8 0-4.9 3.9-8.3 9.5-8.3 4 0 7.1 1.4 9.3 4l-4.2 3.9c-1.4-1.5-3.1-2.4-5.2-2.4-2 0-3.2.9-3.2 2.3 0 1.4.9 2 4.5 3 4.8 1.3 8 3.2 8 8 0 5.3-4.1 8.7-10.1 8.7-4.6 0-8.2-1.8-10.6-5.2z' fill='%2300E5A3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
-
 <body>
+  <!-- Custom ambient cursor spotlight (desktop only) -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
-    <!-- NAVBAR -->
-    <header>
-        <nav class="navbar">
+  <!-- Interactive neural particle network canvas -->
+  <canvas id="neuralCanvas" class="neural-canvas" aria-hidden="true"></canvas>
 
-            <a href="#" class="logo">
-                FREDERIC<span>.</span>
+  <!-- Subtle grain overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Floating glass navigation -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav-shell" aria-label="Primary navigation">
+      <a href="#top" class="brand" aria-label="Frederic S Home">
+        <span class="brand-mark">FS</span>
+        <span class="brand-text">
+          <span class="brand-name">Frederic S</span>
+          <span class="brand-status"><span class="pulse-dot"></span>AI &amp; DS · Available</span>
+        </span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#labs" class="nav-link">Labs</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#certifications" class="nav-link">Certifications</a></li>
+        <li><a href="#achievements" class="nav-link">Achievements</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-btn cmd-trigger" id="cmdTrigger" type="button" aria-label="Open command palette" title="Command Palette (Ctrl+K)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="kbd">⌘K</span>
+        </button>
+
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle Dark / Light mode">
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <a href="#about" class="mobile-link">About</a>
+      <a href="#labs" class="mobile-link">Interactive Labs</a>
+      <a href="#experience" class="mobile-link">Experience</a>
+      <a href="#certifications" class="mobile-link">Certifications</a>
+      <a href="#achievements" class="mobile-link">Achievements</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+      <div class="mobile-drawer-actions">
+        <button class="btn btn-primary" type="button" data-open-resume>Quick Resume View</button>
+        <div class="mobile-socials">
+          <a href="https://github.com/Frederic-25" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/frederics/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- ==================== HERO ==================== -->
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow reveal is-visible">
+            <span class="signal-badge">
+              <span class="pulse-dot"></span>
+              3rd-Year B.Tech · IFET College of Engineering
+            </span>
+          </div>
+
+          <h1 class="hero-title reveal is-visible">
+            <span class="title-line title-name">FREDERIC <span class="title-dot">S</span></span>
+            <span class="title-line title-serif">builds intelligent systems</span>
+            <span class="title-line title-serif">that <em>sense</em> &amp; <em>speak.</em></span>
+          </h1>
+
+          <div class="role-rotator reveal is-visible" aria-live="polite">
+            <span class="role-prefix">&gt;_</span>
+            <span id="typedRole" class="role-text">AI &amp; Data Science Student</span>
+            <span class="caret" aria-hidden="true"></span>
+          </div>
+
+          <p class="hero-desc reveal is-visible">
+            Passionate about <strong>Artificial Intelligence</strong>, <strong>Data Science</strong>,
+            <strong>IoT hardware</strong>, and <strong>web technologies</strong>. Turning academic foundations
+            and real-world internships into reliable, human-centered prototypes — from AI customer support
+            chatbots to real-time hospital IV monitoring.
+          </p>
+
+          <div class="hero-cta reveal is-visible">
+            <a href="#labs" class="btn btn-primary magnetic">
+              <span>Explore Interactive Labs</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
-            <button class="menu-toggle" id="menuToggle">
-    ☰
-</button>
+            <button type="button" class="btn btn-ghost magnetic" data-open-resume>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span>View Resume</span>
+            </button>
+          </div>
 
-            <ul class="nav-links">
-    <li><a href="#home">Home</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#certifications">Certifications</a></li>
-    <li><a href="#contact">Contact</a></li>
-</ul>
-            <a href="#contact" class="nav-btn">
-                Let's Talk ↗
+          <div class="hero-socials reveal is-visible">
+            <a href="https://github.com/Frederic-25" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="GitHub profile Frederic-25">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.79.55C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5Z"/></svg>
+              <span>github.com/Frederic-25</span>
             </a>
-
-        </nav>
-    </header>
-
-
-    <!-- HERO SECTION -->
-    <section class="hero" id="home">
-
-        <div class="hero-content">
-
-            <div class="availability">
-                <span class="status-dot"></span>
-                Available for Opportunities
-            </div>
-
-            <h1>
-                Hi, I'm <span>Frederic.S</span>
-            </h1>
-
-            <h2>
-                AI & Data Science Student
-            </h2>
-
-            <p>
-                Passionate about Artificial Intelligence,
-                Machine Learning and Software Development.
-                I enjoy building innovative solutions
-                that solve real-world problems through technology.
-            </p>
-
-            <div class="hero-buttons">
-
-                <a href="#projects" class="primary-btn">
-                    Explore My Work ↗
-                </a>
-
-                <a href="Frederic-Resume.pdf"
-                   class="secondary-btn"
-                   download>
-                    Download Resume ↓
-                </a>
-
-            </div>
-
-            <div class="hero-socials">
-                <<a href="https://github.com/Frederic-25/"
-   target="_blank"
-   rel="noopener noreferrer">
-   GitHub ↗
-</a>
-
-                <a href="https://www.linkedin.com/in/frederics"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                   LinkedIn ↗
-                </a>
-            </div>
-
+            <a href="https://www.linkedin.com/in/frederics/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="LinkedIn profile frederics">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+              <span>linkedin.com/in/frederics</span>
+            </a>
+          </div>
         </div>
 
-        <div class="hero-visual">
-
-            <div class="glow-circle"></div>
-
-            <div class="hero-card">
-
-                <div class="card-top">
-                    <span>✦</span>
-                    <span>AI DEVELOPER</span>
-                </div>
-
-                <div class="ai-symbol">
-                    AI
-                </div>
-
-                <h3>Think. Build. Innovate.</h3>
-
-                <p>
-                    Turning ideas into intelligent solutions.
+        <!-- Interactive 3D Tilt Identity Card -->
+        <aside class="hero-card-wrap reveal is-visible">
+          <div class="identity-card tilt-card spotlight-card" id="identityCard">
+            <div class="id-card-top">
+              <div class="avatar-ring">
+                <span class="avatar-initials">FS</span>
+                <svg class="avatar-orbit" viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="6 6" />
+                </svg>
+              </div>
+              <div class="id-meta">
+                <span class="mono-label">DOSSIER // 2026</span>
+                <h2 class="id-name">Frederic S</h2>
+                <p class="id-loc">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Villupuram, Tamil Nadu
                 </p>
-
-                <div class="card-bottom">
-                    <span>JAVA</span>
-                    <span>PYTHON</span>
-                    <span>AI / ML</span>
-                </div>
-
+              </div>
             </div>
 
-        </div>
+            <div class="telemetry-grid">
+              <div class="telemetry-tile">
+                <span class="tile-label">CGPA (up to 6th)</span>
+                <span class="tile-value accent-emerald"><span class="counter" data-target="8.08" data-decimals="2">0</span><small>/10</small></span>
+              </div>
+              <div class="telemetry-tile">
+                <span class="tile-label">Certifications</span>
+                <span class="tile-value accent-sky"><span class="counter" data-target="5" data-decimals="0">0</span><small> verified</small></span>
+              </div>
+              <div class="telemetry-tile">
+                <span class="tile-label">HSC CS Score</span>
+                <span class="tile-value"><span class="counter" data-target="81" data-decimals="0">0</span><small>%</small></span>
+              </div>
+              <div class="telemetry-tile">
+                <span class="tile-label">Languages</span>
+                <button class="lang-toggle" id="langToggle" type="button" title="Toggle greeting language">
+                  <span id="langGreeting">EN · தமிழ்</span>
+                </button>
+              </div>
+            </div>
 
+            <div class="id-highlight">
+              <span class="mono-label">LATEST INTERNSHIP</span>
+              <div class="id-highlight-row">
+                <div>
+                  <strong>AI &amp; ML Intern</strong>
+                  <span>RD INFRO TECHNOLOGY</span>
+                </div>
+                <span class="date-chip">Dec '25 – Jan '26</span>
+              </div>
+            </div>
+
+            <div class="id-card-footer">
+              <button type="button" class="pulse-btn" id="signalPulseBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                <span>Emit Neural Pulse</span>
+              </button>
+              <span class="click-hint">Click canvas anywhere too</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Kinetic Marquee Ribbon -->
+      <div class="marquee-wrap" aria-label="Technical highlights ticker">
+        <div class="marquee-track">
+          <span>PYTHON</span><i class="dot"></i>
+          <span>JAVA</span><i class="dot"></i>
+          <span>C</span><i class="dot"></i>
+          <span>SQL</span><i class="dot"></i>
+          <span>HTML</span><i class="dot"></i>
+          <span>MACHINE LEARNING</span><i class="dot"></i>
+          <span>AI CHATBOT</span><i class="dot"></i>
+          <span>ARDUINO / ESP32</span><i class="dot"></i>
+          <span>IOT SENSORS</span><i class="dot"></i>
+          <span>EMBEDDED C</span><i class="dot"></i>
+          <span>CCNA NETWORKING</span><i class="dot"></i>
+          <span>PROMPT ENGINEERING</span><i class="dot"></i>
+          <span>GIT &amp; GITHUB</span><i class="dot"></i>
+          <span>IDEAFORGE 2K26</span><i class="dot"></i>
+          <!-- Duplicate for seamless loop -->
+          <span>PYTHON</span><i class="dot"></i>
+          <span>JAVA</span><i class="dot"></i>
+          <span>C</span><i class="dot"></i>
+          <span>SQL</span><i class="dot"></i>
+          <span>HTML</span><i class="dot"></i>
+          <span>MACHINE LEARNING</span><i class="dot"></i>
+          <span>AI CHATBOT</span><i class="dot"></i>
+          <span>ARDUINO / ESP32</span><i class="dot"></i>
+          <span>IOT SENSORS</span><i class="dot"></i>
+          <span>EMBEDDED C</span><i class="dot"></i>
+          <span>CCNA NETWORKING</span><i class="dot"></i>
+          <span>PROMPT ENGINEERING</span><i class="dot"></i>
+          <span>GIT &amp; GITHUB</span><i class="dot"></i>
+          <span>IDEAFORGE 2K26</span><i class="dot"></i>
+        </div>
+      </div>
     </section>
 
+    <!-- ==================== ABOUT, EDUCATION & SKILLS ==================== -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index">01 // PROFILE &amp; FOUNDATIONS</span>
+          <h2 class="section-title">Grounded in code, curious about <em>how things connect.</em></h2>
+        </div>
 
-
-
-<!-- ABOUT SECTION -->
-<section class="about" id="about">
-
-    <div class="section-heading">
-        <span>GET TO KNOW ME</span>
-        <h2>About <span>Me</span></h2>
-        <p>A little introduction about who I am.</p>
-    </div>
-
-    <div class="about-container">
-
-        <div class="about-content">
-
-            <h3>Building My Future in Technology.</h3>
-
-            <p>
-                I'm Frederic S, a B.Tech Artificial Intelligence
-                and Data Science student at IFET College of
-                Engineering.
+        <div class="about-grid">
+          <!-- Profile & Education -->
+          <div class="about-left reveal">
+            <p class="about-bio">
+              I'm a motivated 3rd-year <strong>B.Tech. Artificial Intelligence and Data Science</strong> student
+              with a strong foundation in programming and software development. Whether designing a
+              <strong>machine-learning customer support chatbot</strong> or wiring an <strong>ESP32-powered
+              Smart IV Bag monitor</strong> to safeguard patients, I enjoy bridging software intelligence
+              with tangible real-world impact.
+            </p>
+            <p class="about-bio muted">
+              <span id="greetingBubble" class="greeting-pill">Hello! 👋</span>
+              Currently building hands-on experience through internships, technical symposiums, and
+              continuous learning across AI, networking, and web technologies.
             </p>
 
-            <p>
-                I am passionate about Artificial Intelligence,
-                Machine Learning and Software Development.
-                I enjoy exploring new technologies and developing
-                practical solutions to real-world problems.
-            </p>
-
-            <p>
-                Through academic projects and internship
-                experience, I am continuously improving my
-                technical knowledge and problem-solving skills.
-            </p>
-
-            <div class="about-details">
-
-                <div>
-                    <span>Education</span>
-                    <strong>B.Tech AI & DS</strong>
+            <div class="edu-stack">
+              <article class="edu-card spotlight-card">
+                <div class="edu-ring" style="--progress: 80.8;">
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <circle class="ring-bg" cx="32" cy="32" r="27" />
+                    <circle class="ring-fg" cx="32" cy="32" r="27" />
+                  </svg>
+                  <span>8.08</span>
                 </div>
-
-                <div>
-                    <span>College</span>
-                    <strong>IFET College of Engineering</strong>
+                <div class="edu-info">
+                  <span class="mono-label">UNDERGRADUATE · PURSUING (UP TO 6TH SEM)</span>
+                  <h3>IFET College of Engineering</h3>
+                  <p>B.Tech. Artificial Intelligence and Data Science</p>
                 </div>
+              </article>
 
-                <div>
-                    <span>CGPA</span>
-                    <strong>8.08 / 10</strong>
+              <article class="edu-card spotlight-card">
+                <div class="edu-ring sky" style="--progress: 81;">
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <circle class="ring-bg" cx="32" cy="32" r="27" />
+                    <circle class="ring-fg" cx="32" cy="32" r="27" />
+                  </svg>
+                  <span>81%</span>
                 </div>
-
-                <div>
-                    <span>Location</span>
-                    <strong>Villupuram, TN</strong>
+                <div class="edu-info">
+                  <span class="mono-label">HIGHER SECONDARY · COMPUTER SCIENCE</span>
+                  <h3>St. Mary's Matric Hr. Sec. School</h3>
+                  <p>HSC — Computer Science</p>
                 </div>
+              </article>
+            </div>
+          </div>
 
+          <!-- Interactive Skill Explorer -->
+          <div class="skills-panel spotlight-card reveal">
+            <div class="panel-header">
+              <div>
+                <span class="mono-label">INTERACTIVE STACK</span>
+                <h3>Skills &amp; Applied Context</h3>
+              </div>
+              <div class="filter-pills" id="skillFilters" role="tablist" aria-label="Filter skills">
+                <button class="pill active" type="button" data-skill-filter="all">All</button>
+                <button class="pill" type="button" data-skill-filter="lang">Languages</button>
+                <button class="pill" type="button" data-skill-filter="ai-iot">AI &amp; IoT</button>
+                <button class="pill" type="button" data-skill-filter="tools">Tools &amp; VCS</button>
+              </div>
             </div>
 
-        </div>
+            <div class="skill-cloud" id="skillCloud">
+              <button type="button" class="skill-chip" data-cat="lang" data-detail="Python — Core language for AI/Data Science coursework, ML concepts, and chatbot prototyping.">Python</button>
+              <button type="button" class="skill-chip" data-cat="lang" data-detail="Java — Object-oriented programming & software development foundation (also paired with Eclipse IDE).">Java</button>
+              <button type="button" class="skill-chip" data-cat="lang" data-detail="C — Structured programming foundation leading into Embedded C for microcontroller systems.">C</button>
+              <button type="button" class="skill-chip" data-cat="lang" data-detail="HTML — Semantic web page structure & front-end building blocks for interactive interfaces.">HTML</button>
+              <button type="button" class="skill-chip" data-cat="lang" data-detail="SQL — Relational database querying, data modeling, and structured data management.">SQL</button>
 
-        <div class="about-card">
+              <button type="button" class="skill-chip" data-cat="ai-iot" data-detail="Machine Learning — Applied during RD INFRO TECHNOLOGY internship to build an AI customer support chatbot.">Machine Learning</button>
+              <button type="button" class="skill-chip" data-cat="ai-iot" data-detail="Arduino / ESP32 — Microcontroller platform used in the Smart IV Bag Monitoring System for Wi-Fi telemetry.">Arduino / ESP32</button>
+              <button type="button" class="skill-chip" data-cat="ai-iot" data-detail="Embedded C — Low-level firmware logic to read sensor thresholds and fire low-saline alerts.">Embedded C</button>
+              <button type="button" class="skill-chip" data-cat="ai-iot" data-detail="Ultrasonic Sensor / Load Cell — Hardware sensors for real-time IV bag fluid level detection.">Ultrasonic / Load Cell</button>
+              <button type="button" class="skill-chip" data-cat="ai-iot" data-detail="IoT & Wi-Fi Module — Connected hospital alerting architecture with optional Blynk notification dashboard.">IoT &amp; Blynk</button>
+              <button type="button" class="skill-chip" data-cat="ai-iot" data-detail="Prompt Engineering — Certified by Infosys Springboard; crafting effective AI prompts & evaluation flows.">Prompt Engineering</button>
+              <button type="button" class="skill-chip" data-cat="ai-iot" data-detail="CCNA Networking — Certified via Cisco Networking Academy (Online & Offline) in Introduction to Networks.">CCNA Networking</button>
 
-            <div class="about-icon">✦</div>
-
-            <h3>Think Beyond Limits.</h3>
-
-            <p>
-                Learning today. Innovating tomorrow.
-            </p>
-
-            <div class="about-highlight">
-                <span>AI</span>
-                <span>ML</span>
-                <span>DEVELOPMENT</span>
+              <button type="button" class="skill-chip" data-cat="tools" data-detail="Git — Distributed version control for tracking code changes and collaborating smoothly.">Git</button>
+              <button type="button" class="skill-chip" data-cat="tools" data-detail="GitHub — Hosting projects and portfolios publicly at github.com/Frederic-25.">GitHub</button>
+              <button type="button" class="skill-chip" data-cat="tools" data-detail="Bitbucket — Additional version control platform experience for repositories and team workflows.">Bitbucket</button>
+              <button type="button" class="skill-chip" data-cat="tools" data-detail="VS Code — Primary lightweight code editor for web, Python, and embedded projects.">VS Code</button>
+              <button type="button" class="skill-chip" data-cat="tools" data-detail="Eclipse — IDE used for Java development and academic programming labs.">Eclipse</button>
+              <button type="button" class="skill-chip" data-cat="tools" data-detail="Canva — Visual design, presentation decks, and poster/resume communication.">Canva</button>
             </div>
 
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- SKILLS SECTION -->
-<section class="skills" id="skills">
-
-    <div class="section-heading">
-        <span>WHAT I WORK WITH</span>
-        <h2>Technical <span>Skills</span></h2>
-        <p>Technologies and tools I'm learning and working with.</p>
-    </div>
-
-    <div class="skills-grid">
-
-        <div class="skill-card">
-            <div class="skill-icon">☕</div>
-            <h3>Java</h3>
-            <p>Programming Language</p>
-        </div>
-
-        <div class="skill-card">
-            <div class="skill-icon">🐍</div>
-            <h3>Python</h3>
-            <p>Programming Language</p>
-        </div>
-
-        <div class="skill-card">
-            <div class="skill-icon">C</div>
-            <h3>C Language</h3>
-            <p>Programming Language</p>
-        </div>
-
-        <div class="skill-card">
-            <div class="skill-icon">🌐</div>
-            <h3>HTML</h3>
-            <p>Web Development</p>
-        </div>
-
-        <div class="skill-card">
-            <div class="skill-icon">▤</div>
-            <h3>SQL</h3>
-            <p>Database</p>
-        </div>
-
-        <div class="skill-card">
-            <div class="skill-icon">⌘</div>
-            <h3>Git & GitHub</h3>
-            <p>Version Control</p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- PROJECTS SECTION -->
-
-<section class="projects" id="projects">
-
-    <div class="section-heading">
-
-        <span>MY RECENT WORK</span>
-
-        <h2>Featured <span>Projects</span></h2>
-
-        <p>Some of the projects I've worked on.</p>
-
-    </div>
-
-
-    <div class="projects-grid">
-
-        <!-- PROJECT 1 -->
-
-        <div class="project-card">
-
-            <div class="project-image iv-image">
-
-                <div class="project-number">01</div>
-
-                <div class="project-visual">
-                    <span>IV</span>
-                    <div class="project-glow"></div>
-                </div>
-
-                <span class="project-category">IoT DEVELOPMENT</span>
-
+            <div class="skill-detail-box" id="skillDetailBox" aria-live="polite">
+              <span class="detail-indicator"></span>
+              <p id="skillDetailText">Hover or click any skill chip to inspect how Frederic applies it in coursework, internships, or projects.</p>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- ==================== INTERACTIVE PROJECT LABS ==================== -->
+    <section id="labs" class="section labs-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index">02 // INTERACTIVE PROJECT LABS</span>
+          <h2 class="section-title">Don't just read the resume — <em>play with it.</em></h2>
+          <p class="section-sub">Two live, browser-run simulators inspired directly by Frederic's real hardware project and AI internship.</p>
+        </div>
 
-            <div class="project-info">
-
+        <div class="labs-grid">
+          <!-- LAB 1: SMART IV BAG MONITORING SYSTEM -->
+          <article class="lab-card spotlight-card reveal" id="ivLab">
+            <div class="lab-top">
+              <div>
+                <span class="mono-label">PROJECT 01 · IOT &amp; HEALTHCARE</span>
                 <h3>Smart IV Bag Monitoring System</h3>
-
-                <p>
-                    Developed an intelligent monitoring system
-                    to track saline levels in real time and
-                    generate alerts when the fluid level becomes low.
-
-                    Designed to reduce manual monitoring and
-                    improve patient safety.
-                </p>
-
-                <div class="project-tags">
-                    <span>Arduino / ESP32</span>
-                    <span>IoT</span>
-                    <span>Embedded C</span>
-                    <span>Load Cell</span>
-                </div>
-
-                <a href="https://github.com/Frederic-25/"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="project-link">
-
-                    View GitHub Profile ↗
-
-                </a>
-
+              </div>
+              <span class="status-pill status-normal" id="ivStatusBadge">
+                <span class="pulse-dot"></span>
+                <span id="ivStatusText">NORMAL</span>
+              </span>
             </div>
 
-        </div>
-
-
-        <!-- PROJECT 2 -->
-
-        <div class="project-card">
-
-            <div class="project-image chatbot-image">
-
-                <div class="project-number">02</div>
-
-                <div class="project-visual">
-                    <span>AI</span>
-                    <div class="project-glow"></div>
-                </div>
-
-                <span class="project-category">AI / MACHINE LEARNING</span>
-
-            </div>
-
-
-            <div class="project-info">
-
-                <h3>AI Customer Support Chatbot</h3>
-
-                <p>
-                    Developed an AI-based customer support
-                    chatbot using machine learning concepts.
-
-                    Worked on chatbot design, testing and
-                    improvements to provide automated
-                    customer assistance.
-                </p>
-
-                <div class="project-tags">
-                    <span>Python</span>
-                    <span>Machine Learning</span>
-                    <span>Chatbot</span>
-                    <span>AI</span>
-                </div>
-
-                <a href="https://github.com/Frederic-25/chatbot/"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="project-link">
-
-                    View GitHub Profile ↗
-
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- EXPERIENCE SECTION -->
-
-<section class="experience" id="experience">
-
-    <div class="section-heading">
-        <span>MY JOURNEY</span>
-        <h2>Experience & <span>Education</span></h2>
-        <p>My academic and professional journey.</p>
-    </div>
-
-    <div class="timeline">
-
-        <div class="timeline-item">
-
-            <div class="timeline-dot"></div>
-
-            <div class="timeline-card">
-
-                <span class="timeline-date">
-                    DEC 2025 - JAN 2026
-                </span>
-
-                <h3>AI & Machine Learning Intern</h3>
-
-                <h4>RD INFRO TECHNOLOGY</h4>
-
-                <p>
-                    Completed an offline internship in Artificial
-                    Intelligence and Machine Learning.
-                </p>
-
-                <ul>
-                    <li>Developed an AI-based customer support chatbot.</li>
-                    <li>Worked on chatbot design and testing.</li>
-                    <li>Improved practical knowledge of AI and ML.</li>
-                </ul>
-
-            </div>
-
-        </div>
-
-
-        <div class="timeline-item">
-
-            <div class="timeline-dot"></div>
-
-            <div class="timeline-card">
-
-                <span class="timeline-date">
-                    CURRENT EDUCATION
-                </span>
-
-                <h3>B.Tech – Artificial Intelligence and Data Science</h3>
-
-                <h4>IFET College of Engineering</h4>
-
-                <p>
-                    CGPA: 8.08 / 10 (up to 6th semester)
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <div class="timeline-item">
-
-            <div class="timeline-dot"></div>
-
-            <div class="timeline-card">
-
-                <span class="timeline-date">
-                    HIGHER SECONDARY EDUCATION
-                </span>
-
-                <h3>HSC – Computer Science</h3>
-
-                <h4>St. Mary's Matric Hr. Sec. School</h4>
-
-                <p>
-                    Percentage: 81%
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- CERTIFICATIONS SECTION -->
-
-<section class="certifications" id="certifications">
-
-    <div class="section-heading">
-        <span>MY ACHIEVEMENTS IN LEARNING</span>
-        <h2>Certifications & <span>Achievements</span></h2>
-        <p>Knowledge, learning and accomplishments.</p>
-    </div>
-
-    <div class="cert-grid">
-
-        <div class="cert-card">
-            <div class="cert-icon">✦</div>
-            <h3>Getting Started with Artificial Intelligence</h3>
-            <p>IBM SkillsBuild</p>
-        </div>
-
-        <div class="cert-card">
-            <div class="cert-icon">⌘</div>
-            <h3>Introduction to Networks</h3>
-            <p>Cisco Networking Academy – CCNA</p>
-        </div>
-
-        <div class="cert-card">
-            <div class="cert-icon">✧</div>
-            <h3>Prompt Engineering</h3>
-            <p>Infosys Springboard</p>
-        </div>
-
-        <div class="cert-card">
-            <div class="cert-icon">🏆</div>
-            <h3>Handball Runner-Up</h3>
-            <p>28th Sports Day – IFET College</p>
-        </div>
-
-        <div class="cert-card">
-            <div class="cert-icon">🚀</div>
-            <h3>IDEAFORGE 2K26</h3>
-            <p>Vel Tech University – Participant</p>
-        </div>
-
-        <div class="cert-card">
-            <div class="cert-icon">⚡</div>
-            <h3>Technical Event Participation</h3>
-            <p>JEMECH_CIVCON'25 and TECHNOVATION 2K25</p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- CONTACT SECTION -->
-
-<section class="contact" id="contact">
-
-    <div class="section-heading">
-        <span>LET'S CONNECT</span>
-        <h2>Get In <span>Touch</span></h2>
-        <p>Have an opportunity or project in mind? Let's connect.</p>
-    </div>
-
-    <div class="contact-container">
-
-        <div class="contact-info">
-
-            <h3>Let's work together!</h3>
-
-            <p>
-                I'm interested in internship opportunities,
-                software development and AI/ML projects.
-                Feel free to contact me.
+            <p class="lab-desc">
+              Real-time saline level monitoring prototype preventing empty IV bags via microcontroller
+              sensors and timely Wi-Fi alerts to healthcare staff. Adjust the flow rate or simulate a
+              critical drop below.
             </p>
 
-            <div class="contact-detail">
-                <span>Email</span>
-                <a href="mailto:frederic4007@gmail.com">
-                    frederic4007@gmail.com
-                </a>
+            <div class="iv-simulator">
+              <!-- Animated SVG IV Bag -->
+              <div class="iv-visual" aria-label="Interactive IV bag fluid level visualization">
+                <svg viewBox="0 0 180 260" class="iv-svg" id="ivSvg">
+                  <defs>
+                    <clipPath id="bagClip">
+                      <path d="M52,48 Q90,34 128,48 Q144,58 144,90 L138,162 Q132,188 100,192 L80,192 Q48,188 42,162 L36,90 Q36,58 52,48 Z" />
+                    </clipPath>
+                    <linearGradient id="fluidGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="var(--iv-color-top, #00E5A3)" stop-opacity="0.82" />
+                      <stop offset="100%" stop-color="var(--iv-color-bot, #0891B2)" stop-opacity="0.92" />
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Top hanging loop -->
+                  <path d="M82,34 L82,20 Q90,12 98,20 L98,34" fill="none" stroke="currentColor" stroke-width="2.5" opacity="0.5" />
+                  <circle cx="90" cy="14" r="3" fill="var(--accent-1)" />
+
+                  <!-- Bag outer shell -->
+                  <path d="M52,48 Q90,34 128,48 Q144,58 144,90 L138,162 Q132,188 100,192 L80,192 Q48,188 42,162 L36,90 Q36,58 52,48 Z"
+                        fill="rgba(255,255,255,0.03)" stroke="currentColor" stroke-opacity="0.4" stroke-width="2.2" />
+
+                  <!-- Dynamic fluid inside clipPath -->
+                  <g clip-path="url(#bagClip)">
+                    <rect id="ivFluidRect" x="30" y="76" width="120" height="125" fill="url(#fluidGrad)" />
+                    <path id="ivWavePath" d="M30,76 Q60,70 90,76 T150,76 L150,90 L30,90 Z" fill="var(--iv-color-top, #00E5A3)" opacity="0.55" />
+                  </g>
+
+                  <!-- Measurement ticks -->
+                  <g stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2" font-family="JetBrains Mono, monospace" font-size="8" fill="currentColor" fill-opacity="0.6">
+                    <line x1="126" y1="70" x2="136" y2="70" /><text x="106" y="73" stroke="none">100</text>
+                    <line x1="126" y1="100" x2="136" y2="100" /><text x="110" y="103" stroke="none">75</text>
+                    <line x1="126" y1="130" x2="136" y2="130" /><text x="110" y="133" stroke="none">50</text>
+                    <line x1="126" y1="160" x2="136" y2="160" /><text x="110" y="163" stroke="none">25</text>
+                  </g>
+
+                  <!-- Glass reflection -->
+                  <path d="M56,64 Q48,95 52,155" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="4" stroke-linecap="round" />
+
+                  <!-- Drip chamber & tubing -->
+                  <rect x="83" y="192" width="14" height="34" rx="5" fill="rgba(255,255,255,0.04)" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.8" />
+                  <circle id="ivDrop" class="iv-drop" cx="90" cy="200" r="3" fill="var(--iv-color-top, #00E5A3)" />
+                  <line x1="90" y1="226" x2="90" y2="255" stroke="currentColor" stroke-opacity="0.4" stroke-width="2.5" />
+
+                  <!-- ESP32 wireless sensor badge -->
+                  <g transform="translate(8, 108)">
+                    <rect x="0" y="0" width="24" height="38" rx="4" fill="#0B111A" stroke="var(--accent-1)" stroke-width="1.3" />
+                    <circle id="espLed" cx="12" cy="10" r="3" fill="var(--accent-1)" />
+                    <line x1="6" y1="20" x2="18" y2="20" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5" />
+                    <line x1="6" y1="26" x2="18" y2="26" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5" />
+                    <line x1="6" y1="32" x2="18" y2="32" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5" />
+                  </g>
+                </svg>
+
+                <div class="iv-readout">
+                  <span class="iv-percent" id="ivPercent">78%</span>
+                  <span class="mono-label">SALINE · <span id="ivVolume">390</span> / 500 mL</span>
+                </div>
+              </div>
+
+              <!-- Controls & Telemetry -->
+              <div class="iv-controls">
+                <div class="control-row">
+                  <label for="flowRateSlider" class="control-label">
+                    <span>Drip Flow Rate</span>
+                    <span class="mono-val" id="flowRateVal">1.5x</span>
+                  </label>
+                  <input type="range" id="flowRateSlider" min="0" max="5" step="0.5" value="1.5" />
+                </div>
+
+                <div class="iv-btn-grid">
+                  <button type="button" class="mini-btn" id="ivToggleBtn">Pause Drip</button>
+                  <button type="button" class="mini-btn" id="ivRefillBtn">Refill 100%</button>
+                  <button type="button" class="mini-btn danger" id="ivCriticalBtn">Simulate 12%</button>
+                  <button type="button" class="mini-btn" id="ivAckBtn" disabled>Ack Alert</button>
+                </div>
+
+                <div class="telemetry-console" aria-live="polite">
+                  <div class="console-head">
+                    <span>ESP32 · Wi-Fi / Blynk Telemetry</span>
+                    <span class="rssi">RSSI -61 dBm</span>
+                  </div>
+                  <ul class="console-log" id="ivLog"></ul>
+                </div>
+              </div>
             </div>
 
-            <div class="contact-detail">
-                <span>Location</span>
-                <strong>Villupuram, Tamil Nadu</strong>
+            <div class="tech-tags">
+              <span>Arduino / ESP32</span>
+              <span>Ultrasonic / Load Cell</span>
+              <span>IoT</span>
+              <span>Embedded C</span>
+              <span>Blynk</span>
+              <span>Wi-Fi Module</span>
+            </div>
+          </article>
+
+          <!-- LAB 2: AI CUSTOMER SUPPORT CHATBOT -->
+          <article class="lab-card spotlight-card reveal" id="chatLab">
+            <div class="lab-top">
+              <div>
+                <span class="mono-label">INTERNSHIP DEMO · RD INFRO TECHNOLOGY</span>
+                <h3>AI Support &amp; Portfolio Chatbot</h3>
+              </div>
+              <button type="button" class="mini-btn" id="chatResetBtn" title="Reset conversation">Reset</button>
             </div>
 
-            <div class="contact-detail">
-                <span>LinkedIn</span>
-                <a href="https://www.linkedin.com/in/frederics"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Connect on LinkedIn ↗
-                </a>
+            <p class="lab-desc">
+              Interactive NLP intent-matching demo inspired by the AI-Based Customer Support Chatbot
+              built during Frederic's Dec 2025 – Jan 2026 internship. Ask anything about his resume!
+            </p>
+
+            <div class="chat-shell">
+              <div class="chat-messages" id="chatMessages" role="log" aria-live="polite"></div>
+
+              <div class="chat-chips" aria-label="Quick prompts">
+                <button type="button" class="chip-btn" data-prompt="Tell me about your internship">Internship</button>
+                <button type="button" class="chip-btn" data-prompt="Explain the Smart IV Bag project">Smart IV Project</button>
+                <button type="button" class="chip-btn" data-prompt="What are your technical skills?">Skills</button>
+                <button type="button" class="chip-btn" data-prompt="List your certifications">Certifications</button>
+                <button type="button" class="chip-btn" data-prompt="What is your CGPA and college?">Education</button>
+                <button type="button" class="chip-btn" data-prompt="How can I contact Frederic?">Contact</button>
+              </div>
+
+              <form class="chat-input-bar" id="chatForm">
+                <input type="text" id="chatInput" placeholder="Ask about projects, skills, CGPA, achievements…" autocomplete="off" aria-label="Ask the chatbot" />
+                <button type="submit" class="send-btn" aria-label="Send message">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+              </form>
             </div>
 
-            <div class="contact-detail">
-                <span>GitHub</span>
-                <a href="https://github.com/Frederic-25/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Frederic-25 ↗
-                </a>
+            <div class="tech-tags">
+              <span>Machine Learning</span>
+              <span>Chatbot Design</span>
+              <span>Intent Classification</span>
+              <span>Testing &amp; Optimization</span>
             </div>
-
+          </article>
         </div>
 
+        <!-- Live GitHub Repositories Panel -->
+        <div class="github-panel spotlight-card reveal">
+          <div class="github-head">
+            <div class="gh-title-group">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.79.55C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5Z"/></svg>
+              <div>
+                <span class="mono-label">LIVE CODE STREAM · GITHUB API</span>
+                <h3>github.com/Frederic-25</h3>
+              </div>
+            </div>
+            <a href="https://github.com/Frederic-25" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+              <span>Visit GitHub</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </div>
+          <div id="githubRepos" class="gh-repos-grid">
+            <div class="gh-placeholder">
+              <span class="spinner-dot"></span>
+              <span>Connecting to GitHub public repositories for <code>Frederic-25</code>…</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <form class="contact-form" id="contactForm">
+    <!-- ==================== EXPERIENCE ==================== -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index">03 // EXPERIENCE</span>
+          <h2 class="section-title">Hands-on AI engineering <em>in the field.</em></h2>
+        </div>
 
-            <input type="text"
-                   id="name"
-                   placeholder="Your Name"
-                   required>
+        <div class="timeline reveal">
+          <article class="timeline-card spotlight-card">
+            <div class="timeline-rail">
+              <span class="timeline-node"></span>
+              <span class="timeline-date">Dec 2025 – Jan 2026</span>
+              <span class="timeline-mode">Offline Internship</span>
+            </div>
 
-            <input type="email"
-                   id="email"
-                   placeholder="Your Email"
-                   required>
+            <div class="timeline-body">
+              <div class="timeline-head">
+                <div>
+                  <h3>Artificial Intelligence &amp; Machine Learning Intern</h3>
+                  <p class="org-name">RD INFRO TECHNOLOGY</p>
+                </div>
+                <span class="status-pill status-normal">Completed</span>
+              </div>
 
-            <input type="text"
-                   id="subject"
-                   placeholder="Subject"
-                   required>
+              <p class="timeline-summary">
+                Completed an intensive offline internship applying machine learning fundamentals to
+                design, build, test, and refine an <strong>AI-Based Chatbot for Customer Support</strong>.
+              </p>
 
-            <textarea id="message"
-                      rows="5"
-                      placeholder="Your Message"
-                      required></textarea>
+              <div class="impact-tabs" role="tablist" aria-label="Internship highlights">
+                <button class="impact-tab active" type="button" data-impact="build">Build &amp; Design</button>
+                <button class="impact-tab" type="button" data-impact="test">Testing &amp; Tuning</button>
+                <button class="impact-tab" type="button" data-impact="team">Collaboration</button>
+              </div>
 
-            <button type="submit">
-                Send Message ↗
-            </button>
+              <div class="impact-panel" id="impactPanel">
+                <ul class="impact-list" data-impact-content="build">
+                  <li>Developed an AI-Based Chatbot for Customer Support using machine learning concepts.</li>
+                  <li>Contributed directly to conversational flow design and response architecture.</li>
+                </ul>
+                <ul class="impact-list hidden" data-impact-content="test">
+                  <li>Performed systematic chatbot testing and performance improvement iterations.</li>
+                  <li>Successfully completed the project and met all defined internship objectives.</li>
+                </ul>
+                <ul class="impact-list hidden" data-impact-content="team">
+                  <li>Collaborated with mentors and team members to implement AI-based solutions.</li>
+                  <li>Strengthened practical knowledge of AI, Machine Learning, and chatbot deployment workflows.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-            <p id="formStatus"></p>
+    <!-- ==================== CERTIFICATIONS ==================== -->
+    <section id="certifications" class="section">
+      <div class="container">
+        <div class="section-head flex-head reveal">
+          <div>
+            <span class="section-index">04 // CREDENTIALS VAULT</span>
+            <h2 class="section-title">Verified <em>certifications.</em></h2>
+          </div>
+          <div class="filter-pills" id="certFilters" role="tablist" aria-label="Filter certifications">
+            <button class="pill active" type="button" data-cert-filter="all">All (5)</button>
+            <button class="pill" type="button" data-cert-filter="ai">AI &amp; ML</button>
+            <button class="pill" type="button" data-cert-filter="net">Networking</button>
+            <button class="pill" type="button" data-cert-filter="prompt">Prompt Eng.</button>
+          </div>
+        </div>
 
-        </form>
+        <div class="cert-grid" id="certGrid">
+          <article class="cert-card spotlight-card tilt-card reveal" data-cert-cat="ai">
+            <div class="cert-top">
+              <span class="cert-issuer">IBM SkillsBuild</span>
+              <span class="cert-tag tag-ai">AI</span>
+            </div>
+            <h3>Getting Started with Artificial Intelligence</h3>
+            <p>Core concepts of artificial intelligence, real-world use cases, and responsible AI foundations.</p>
+            <span class="cert-id">CREDENTIAL // 01</span>
+          </article>
 
+          <article class="cert-card spotlight-card tilt-card reveal" data-cert-cat="net">
+            <div class="cert-top">
+              <span class="cert-issuer">Cisco Networking Academy</span>
+              <span class="cert-tag tag-net">Online</span>
+            </div>
+            <h3>CCNA: Introduction to Networks</h3>
+            <p>Network architectures, IP addressing, Ethernet, routing fundamentals, and connectivity diagnostics.</p>
+            <span class="cert-id">CREDENTIAL // 02</span>
+          </article>
+
+          <article class="cert-card spotlight-card tilt-card reveal" data-cert-cat="prompt">
+            <div class="cert-top">
+              <span class="cert-issuer">Infosys Springboard</span>
+              <span class="cert-tag tag-prompt">Prompt Eng.</span>
+            </div>
+            <h3>Prompt Engineering</h3>
+            <p>Designing clear, structured prompts to guide large language models for reliable, accurate outputs.</p>
+            <span class="cert-id">CREDENTIAL // 03</span>
+          </article>
+
+          <article class="cert-card spotlight-card tilt-card reveal" data-cert-cat="net">
+            <div class="cert-top">
+              <span class="cert-issuer">Cisco Netacad</span>
+              <span class="cert-tag tag-net">Offline · CCNA</span>
+            </div>
+            <h3>Introduction to Networks (CCNA Certified)</h3>
+            <p>Hands-on offline Cisco Netacad training and certification in core networking topologies and protocols.</p>
+            <span class="cert-id">CREDENTIAL // 04</span>
+          </article>
+
+          <article class="cert-card spotlight-card tilt-card reveal" data-cert-cat="ai">
+            <div class="cert-top">
+              <span class="cert-issuer">RD INFRO TECHNOLOGY</span>
+              <span class="cert-tag tag-ai">Internship</span>
+            </div>
+            <h3>Artificial Intelligence &amp; Machine Learning Internship</h3>
+            <p>Certified completion of an offline AI &amp; ML internship featuring customer support chatbot development.</p>
+            <span class="cert-id">CREDENTIAL // 05</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACHIEVEMENTS ==================== -->
+    <section id="achievements" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-index">05 // ACHIEVEMENTS &amp; ARENA</span>
+          <h2 class="section-title">Beyond the screen &amp; <em>across campuses.</em></h2>
+        </div>
+
+        <div class="achieve-grid">
+          <article class="achieve-feature spotlight-card reveal">
+            <div class="trophy-badge" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            </div>
+            <span class="mono-label">SPORTS HONOR</span>
+            <h3>Runner-Up in Handball</h3>
+            <p>28th Sports Day · IFET College of Engineering</p>
+            <span class="achieve-note">Teamwork, resilience &amp; high-pressure coordination off the keyboard.</span>
+          </article>
+
+          <article class="achieve-card spotlight-card reveal">
+            <span class="mono-label">2026 · SYMPOSIUM / EVENT</span>
+            <h3>IDEAFORGE 2K26</h3>
+            <p>Vel Tech University</p>
+            <span class="role-badge">Participant</span>
+          </article>
+
+          <article class="achieve-card spotlight-card reveal">
+            <span class="mono-label">2025 · NATIONAL EVENT</span>
+            <h3>JEMECH_CIVCON'25</h3>
+            <p>St. Joseph's College of Engineering</p>
+            <span class="role-badge">Participant</span>
+          </article>
+
+          <article class="achieve-card spotlight-card reveal">
+            <span class="mono-label">2025 · TECH FEST</span>
+            <h3>TECHNOVATION 2K25</h3>
+            <p>Mailam Engineering College</p>
+            <span class="role-badge">Participant</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="contact-card spotlight-card reveal">
+          <div class="contact-left">
+            <span class="section-index">06 // INITIATE SIGNAL</span>
+            <h2 class="contact-title">Let's build something <em>remarkable</em> together.</h2>
+            <p class="contact-desc">
+              Open to internships, collaborative AI/IoT projects, hackathons, and software development
+              opportunities. Reach out directly or send a quick note using the composer.
+            </p>
+
+            <div class="direct-contacts">
+              <div class="copy-row">
+                <div>
+                  <span class="mono-label">EMAIL</span>
+                  <a href="mailto:frederic4007@gmail.com">frederic4007@gmail.com</a>
+                </div>
+                <button type="button" class="copy-btn" data-copy="frederic4007@gmail.com" aria-label="Copy email address">Copy</button>
+              </div>
+
+              <div class="copy-row">
+                <div>
+                  <span class="mono-label">PHONE</span>
+                  <a href="tel:+916381134732">+91 6381134732</a>
+                </div>
+                <button type="button" class="copy-btn" data-copy="+91 6381134732" aria-label="Copy phone number">Copy</button>
+              </div>
+
+              <div class="copy-row">
+                <div>
+                  <span class="mono-label">BASE</span>
+                  <span>Villupuram, Tamil Nadu, India</span>
+                </div>
+                <span class="lang-mini">EN · தமிழ்</span>
+              </div>
+            </div>
+
+            <div class="contact-socials">
+              <a href="https://github.com/Frederic-25" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub ↗</a>
+              <a href="https://www.linkedin.com/in/frederics/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn ↗</a>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm">
+            <span class="mono-label">QUICK MESSAGE COMPOSER</span>
+            <div class="field">
+              <label for="senderName">Your Name</label>
+              <input id="senderName" name="name" type="text" placeholder="Alex Rivera" required />
+            </div>
+            <div class="field">
+              <label for="senderEmail">Your Email</label>
+              <input id="senderEmail" name="email" type="email" placeholder="alex@company.com" required />
+            </div>
+            <div class="field">
+              <label for="senderMsg">Message</label>
+              <textarea id="senderMsg" name="message" rows="4" placeholder="Hi Frederic, I saw your Smart IV monitor and AI chatbot portfolio…" required></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                <span>Open in Email App</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+              <button type="button" class="btn btn-ghost" id="copyDraftBtn">Copy Draft</button>
+            </div>
+            <p class="form-note">No backend tracking — launches your default email client with a clean pre-filled draft to <code>frederic4007@gmail.com</code>.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="yearNow"></span> <strong>Frederic S</strong> · Crafted with HTML, CSS &amp; JavaScript.</p>
+      <div class="footer-links">
+        <a href="#top">Back to top ↑</a>
+        <button type="button" class="link-btn" data-open-resume>Resume Sheet</button>
+        <a href="https://github.com/Frederic-25" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/frederics/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
     </div>
+  </footer>
 
-</section>
+  <!-- ==================== COMMAND PALETTE MODAL (Ctrl+K) ==================== -->
+  <div class="modal-overlay" id="cmdModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="cmd-dialog">
+      <div class="cmd-search-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="cmdInput" placeholder="Jump to section, run a demo, or copy contact…" autocomplete="off" />
+        <button type="button" class="esc-badge" id="cmdClose">ESC</button>
+      </div>
+      <div class="cmd-list" id="cmdList" role="listbox"></div>
+    </div>
+  </div>
 
+  <!-- ==================== PRINTABLE RESUME MODAL ==================== -->
+  <div class="modal-overlay" id="resumeModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Resume quick view">
+    <div class="resume-dialog">
+      <div class="resume-toolbar">
+        <span class="mono-label">RESUME SHEET // FREDERIC S</span>
+        <div class="resume-toolbar-actions">
+          <a href="Frederic-resume.pdf" download class="mini-btn">Download PDF</a>
+          <button type="button" class="mini-btn" id="printResumeBtn">Print / Save PDF</button>
+          <button type="button" class="mini-btn" id="closeResumeBtn">Close</button>
+        </div>
+      </div>
+      <div class="resume-sheet" id="resumeSheet">
+        <div class="rs-header">
+          <div>
+            <h2>FREDERIC S</h2>
+            <p>3rd-Year B.Tech. Artificial Intelligence &amp; Data Science Student</p>
+          </div>
+          <div class="rs-contact">
+            <span>+91 6381134732</span>
+            <span>frederic4007@gmail.com</span>
+            <span>Villupuram, Tamil Nadu</span>
+            <span>linkedin.com/in/frederics</span>
+            <span>github.com/Frederic-25</span>
+          </div>
+        </div>
+        <div class="rs-grid">
+          <div class="rs-col">
+            <section>
+              <h4>PROFILE</h4>
+              <p>Motivated 3rd-Year B.Tech. Artificial Intelligence and Data Science student with a strong foundation in programming and software development. Passionate about AI, Data Science, and web technologies, with hands-on experience through internships and academic projects.</p>
+            </section>
+            <section>
+              <h4>INTERNSHIP</h4>
+              <p class="rs-item-title">AI &amp; ML Intern — RD INFRO TECHNOLOGY <span>Dec 2025 – Jan 2026</span></p>
+              <ul>
+                <li>Completed offline internship in Artificial Intelligence and Machine Learning.</li>
+                <li>Developed an AI-Based Chatbot for Customer Support using ML concepts.</li>
+                <li>Contributed to chatbot design, testing, and performance improvement.</li>
+                <li>Collaborated with mentors and team members to implement AI-based solutions.</li>
+              </ul>
+            </section>
+            <section>
+              <h4>PROJECT</h4>
+              <p class="rs-item-title">Smart IV Bag Monitoring System</p>
+              <ul>
+                <li>Monitors saline levels in real time to prevent empty IV bags.</li>
+                <li>Integrated sensors with Arduino/ESP32 microcontroller for low-fluid alerts.</li>
+                <li>Tech: Arduino/ESP32, Ultrasonic/Load Cell, IoT, Embedded C, Blynk, Wi-Fi Module.</li>
+              </ul>
+            </section>
+          </div>
+          <div class="rs-col">
+            <section>
+              <h4>EDUCATION</h4>
+              <p class="rs-item-title">IFET College of Engineering</p>
+              <p>B.Tech. AI &amp; Data Science · CGPA: 8.08 (up to 6th sem, pursuing)</p>
+              <p class="rs-item-title" style="margin-top:8px;">St. Mary's Matric Hr. Sec. School</p>
+              <p>HSC — Computer Science · 81%</p>
+            </section>
+            <section>
+              <h4>SKILLS</h4>
+              <p><strong>Languages:</strong> Java, C, Python, HTML, SQL</p>
+              <p><strong>Tools:</strong> Canva, VS Code, Eclipse</p>
+              <p><strong>Version Control:</strong> Git, GitHub, Bitbucket</p>
+            </section>
+            <section>
+              <h4>CERTIFICATIONS</h4>
+              <ul>
+                <li>IBM SkillsBuild — Getting Started with AI</li>
+                <li>Cisco Netacad (Online) — CCNA: Introduction to Networks</li>
+                <li>Infosys Springboard — Prompt Engineering</li>
+                <li>Cisco Netacad (Offline) — CCNA Certified</li>
+                <li>RD INFRO TECHNOLOGY — AI &amp; ML Internship</li>
+              </ul>
+            </section>
+            <section>
+              <h4>ACHIEVEMENTS &amp; LANGUAGES</h4>
+              <ul>
+                <li>Runner-Up in Handball — 28th Sports Day, IFET</li>
+                <li>Participant — IDEAFORGE 2K26 (Vel Tech University)</li>
+                <li>Participant — JEMECH_CIVCON'25 (St. Joseph's)</li>
+                <li>Participant — TECHNOVATION 2K25 (Mailam Eng. College)</li>
+              </ul>
+              <p style="margin-top:6px;"><strong>Languages:</strong> English, Tamil</p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-<!-- FOOTER -->
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<footer class="footer">
-
-    <a href="#home" class="logo">
-        FREDERIC<span>.</span>
-    </a>
-
-    <p>Building ideas into intelligent solutions.</p>
-
-    <p class="copyright">
-        © 2026 Frederic S. All Rights Reserved.
-    </p>
-
-</footer>
-
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
